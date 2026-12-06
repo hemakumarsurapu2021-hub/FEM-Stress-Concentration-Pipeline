@@ -2,6 +2,7 @@
 
 MATLAB + Gmsh based automated Finite Element Method (FEM) framework for stress concentration analysis of quarter plates containing elliptical and relief holes using Q4 and T6 elements.
 
+> **Related project:** an extended version of this pipeline was used as an automated dataset generator (10,000+ FEM cases) to train graph neural network surrogates that predict the full stress field directly on the FEM mesh. See [FEM-GNN-Stress-Field-Surrogate](https://github.com/hemakumarsurapu2021-hub/FEM-GNN-Stress-Field-Surrogate).
 ---
 
 # Project Overview
@@ -528,6 +529,16 @@ This project helped develop understanding in:
 - engineering visualization
 - numerical debugging and validation
 - stress concentration analysis
+
+---
+
+# Related Project: GNN Surrogate Models
+
+This FEM pipeline was extended into an automated dataset generator that produces thousands of FEM cases with varying geometry, at three mesh resolutions (fine 2–6 mm, medium 6–12 mm, coarse 12–20 mm). For every case, the mesh, nodal features and FEM results (displacements and stresses) are exported as CSV files.
+
+These datasets were used to train graph neural networks that predict the complete displacement and stress fields of an unseen geometry in a single forward pass:
+
+**[FEM-GNN-Stress-Field-Surrogate](https://github.com/hemakumarsurapu2021-hub/FEM-GNN-Stress-Field-Surrogate)**: custom edge-aware GNN vs GATv2, von Mises R² 0.973 on 1,000 unseen test geometries.
 
 ---
 
